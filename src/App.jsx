@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import BackgroundEffects from './components/BackgroundEffects';
 import Navbar from './components/Navbar';
@@ -9,8 +9,34 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  useEffect(() => {
+    // Refresh ScrollTrigger once fonts and DOM settle to avoid desync
+    const handleRefresh = () => {
+      ScrollTrigger.refresh();
+    };
+
+    if (document.readyState === 'complete') {
+      ScrollTrigger.refresh();
+    } else {
+      window.addEventListener('load', handleRefresh);
+    }
+
+    const t1 = setTimeout(handleRefresh, 100);
+    const t2 = setTimeout(handleRefresh, 500);
+
+    return () => {
+      window.removeEventListener('load', handleRefresh);
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
   return (
     <ThemeProvider>
       <div className="relative min-h-screen text-primary transition-colors duration-400 selection:bg-purple-500/30 selection:text-purple-300">

@@ -42,27 +42,27 @@ export default function Hero() {
 
       tl.fromTo(badgeRef.current,
         { opacity: 0, y: -20, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.6 }
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, clearProps: 'all' }
       )
       .fromTo(titleRef.current,
         { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.8 },
-        '-=0.3'
+        { opacity: 1, y: 0, duration: 0.6, clearProps: 'all' },
+        '-=0.2'
       )
       .fromTo(descRef.current,
         { opacity: 0, y: 25 },
-        { opacity: 1, y: 0, duration: 0.7 },
-        '-=0.4'
+        { opacity: 1, y: 0, duration: 0.5, clearProps: 'all' },
+        '-=0.3'
       )
       .fromTo(ctaRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6 },
-        '-=0.3'
+        { opacity: 1, y: 0, duration: 0.5, clearProps: 'all' },
+        '-=0.2'
       )
       .fromTo(cardRef.current,
-        { opacity: 0, y: 40, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'back.out(1.2)' },
-        '-=0.5'
+        { opacity: 0, y: 35, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.2)', clearProps: 'all' },
+        '-=0.3'
       );
     }, heroRef);
 

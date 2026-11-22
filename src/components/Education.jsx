@@ -20,17 +20,22 @@ export default function Education() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.edu-timeline-item', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
-        opacity: 0,
-        x: -25,
-        stagger: 0.2,
-        duration: 0.7,
-        ease: 'power3.out'
-      });
+      gsap.fromTo('.edu-timeline-item', 
+        { opacity: 0, x: -20 },
+        {
+          opacity: 1,
+          x: 0,
+          stagger: 0.15,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'all',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();

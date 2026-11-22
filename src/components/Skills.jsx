@@ -56,17 +56,18 @@ export default function Skills() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.skill-card', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 20,
-        stagger: 0.08,
-        duration: 0.6,
-        ease: 'power2.out'
-      });
+      gsap.fromTo('.skill-card', 
+        { opacity: 0, y: 15, scale: 0.98 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          scale: 1,
+          stagger: 0.04, 
+          duration: 0.35, 
+          ease: 'power2.out',
+          clearProps: 'all'
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();

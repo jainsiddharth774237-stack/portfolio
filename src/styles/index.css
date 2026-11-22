@@ -316,3 +316,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.7);
 }
+
+/* Animation Safety & High-Performance Rendering */
+.about-animate,
+.skill-card,
+.project-card,
+.edu-timeline-item {
+  opacity: 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

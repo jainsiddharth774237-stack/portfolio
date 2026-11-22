@@ -48,17 +48,18 @@ export default function Projects() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.project-card', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 35,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: 'power3.out'
-      });
+      gsap.fromTo('.project-card', 
+        { opacity: 0, y: 20, scale: 0.98 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.06,
+          duration: 0.4,
+          ease: 'power2.out',
+          clearProps: 'all'
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
