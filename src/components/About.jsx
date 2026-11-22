@@ -96,7 +96,7 @@ export default function About() {
           <div className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden about-animate flex flex-col gap-6">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
             
-            <div className="space-y-4 text-secondary text-sm sm:text-base leading-relaxed">
+            <div className="space-y-4 text-secondary text-sm sm:text-base leading-relaxed relative z-10">
               <div className="flex items-center gap-2.5 text-purple-400 font-bold text-xs uppercase tracking-wider">
                 <BookOpen className="w-4 h-4" />
                 <span>Professional Background</span>
@@ -116,7 +116,7 @@ export default function About() {
             </div>
 
             {/* Quick Highlights checklist */}
-            <div className="pt-4 border-t border-main grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="pt-4 border-t border-main grid grid-cols-1 sm:grid-cols-2 gap-3 relative z-10">
               {[
                 "Kota, Rajasthan Native",
                 "Pursuing BCA (2nd Year, RTU)",
@@ -132,7 +132,7 @@ export default function About() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 relative z-10">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-all shadow-glow-purple"

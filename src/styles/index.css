@@ -159,7 +159,8 @@ body {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border-main);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  isolation: isolate;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glass-panel:hover {
@@ -180,6 +181,7 @@ body {
 .glass-subcard {
   background: var(--bg-subcard);
   border: 1px solid var(--border-subcard);
+  isolation: isolate;
   transition: all 0.25s ease;
 }
 
@@ -243,6 +245,7 @@ body {
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   border: 1px solid var(--border-main);
+  isolation: isolate;
 }
 
 .theme-light .glass-nav {
@@ -325,6 +328,4 @@ body {
 .project-card,
 .edu-timeline-item {
   opacity: 1;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }

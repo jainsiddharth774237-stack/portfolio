@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const ThemeContext = createContext();
 
@@ -32,6 +33,15 @@ export const ThemeProvider = ({ children }) => {
     }
 
     localStorage.setItem('sj-portfolio-theme', theme);
+
+    // Refresh ScrollTrigger and compositor tiles when switching themes
+    requestAnimationFrame(() => {
+      try {
+        ScrollTrigger.refresh();
+      } catch (e) {
+        // Safe fallback
+      }
+    });
   }, [theme]);
 
   // Main toggle function: switches between the primary deep-blue-purple theme and light theme
