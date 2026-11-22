@@ -156,8 +156,8 @@ body {
 /* Adaptive Glass Panel */
 .glass-panel {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-main);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -240,8 +240,8 @@ body {
 /* Navigation Header */
 .glass-nav {
   background: var(--nav-bg);
-  backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border: 1px solid var(--border-main);
 }
 
@@ -282,12 +282,14 @@ body {
 .text-gradient-purple-blue {
   background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #c084fc 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .theme-light .text-gradient-purple-blue {
   background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 50%, #4338ca 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -323,6 +325,6 @@ body {
 .project-card,
 .edu-timeline-item {
   opacity: 1;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
