@@ -42,29 +42,29 @@ export default function ThemeToggle() {
         onClick={toggleTheme}
         aria-label="Toggle theme between Deep Blue/Purple and Light"
         title={`Current: ${activeDetails.name}. Click to switch to ${theme === THEMES.LIGHT ? 'Deep Blue & Purple' : 'Light'}`}
-        className="group relative flex items-center gap-2 px-3 py-1.5 rounded-full glass-subcard hover:border-purple-500/60 transition-all duration-300 shadow-sm hover:shadow-glow-purple"
+        className="group relative flex items-center justify-center md:gap-1.5 lg:gap-2 p-2 md:px-2.5 lg:px-3 md:py-1.5 rounded-full glass-subcard hover:border-purple-500/60 transition-all duration-300 shadow-sm hover:shadow-glow-purple whitespace-nowrap"
       >
-        <span className="flex items-center justify-center w-6 h-6 rounded-full icon-box group-hover:scale-110 transition-transform">
+        <span className="flex items-center justify-center w-5 h-5 group-hover:scale-110 transition-transform shrink-0">
           {activeDetails.icon}
         </span>
-        <span className="text-xs font-semibold tracking-wide hidden sm:inline-block text-primary">
+        <span className="text-[11px] lg:text-xs font-semibold tracking-wide hidden md:inline-block text-primary">
           {theme === THEMES.DEEP ? 'Deep Blue & Purple' : theme === THEMES.LIGHT ? 'Light Mode' : 'Dark Mode'}
         </span>
-        <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping hidden sm:inline-block opacity-75" />
+        <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping hidden lg:inline-block opacity-75 shrink-0" />
       </button>
 
       {/* Dropdown Opener for explicit theme selection */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Open theme options menu"
-        className="ml-1 p-1.5 rounded-full glass-subcard hover:border-purple-400/50 transition-all text-muted hover:text-primary"
+        className="hidden md:inline-flex items-center justify-center ml-1 p-1.5 rounded-full glass-subcard hover:border-purple-400/50 transition-all text-muted hover:text-primary"
       >
         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-purple-400' : ''}`} />
       </button>
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <>
+        <div className="hidden md:block">
           <div 
             className="fixed inset-0 z-40" 
             onClick={() => setIsOpen(false)}
@@ -153,7 +153,7 @@ export default function ThemeToggle() {
               </div>
             </button>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

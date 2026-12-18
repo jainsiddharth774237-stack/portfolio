@@ -84,7 +84,7 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         {/* Left Column: Heading & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
+        <div className="lg:col-span-7 min-w-0 w-full flex flex-col items-start text-left">
           
           {/* Status Badge */}
           <div 
@@ -173,13 +173,12 @@ export default function Hero() {
           </div>
 
           {/* Stack Pills */}
-          <div className="mt-8 flex items-center gap-2 text-xs text-muted">
-            <span className="font-semibold text-primary">Core Tech:</span>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="mt-8 w-full max-w-full overflow-x-auto scrollbar-thin pb-2 text-xs text-muted">
+            <div className="flex flex-nowrap items-center gap-2 w-max">
               {['React.js', 'Tailwind CSS', 'GSAP Motion', 'JavaScript ES6+', 'Figma'].map((tech) => (
                 <span 
                   key={tech}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold glass-chip"
+                  className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold glass-chip"
                 >
                   {tech}
                 </span>
@@ -260,7 +259,7 @@ export default function Hero() {
             {/* Quick stats mini row */}
             <div className="grid grid-cols-3 border-t border-main glass-subcard divide-x divide-main text-center py-2.5 px-2">
               <div>
-                <div className="text-xs font-bold text-primary">6+</div>
+                <div className="text-xs font-bold text-primary">5+</div>
                 <div className="text-[10px] text-muted">Projects</div>
               </div>
               <div>

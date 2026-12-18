@@ -17,7 +17,7 @@ export const personalInfo = {
 };
 
 export const stats = [
-  { label: "Hands-on Projects", value: "6+", highlight: "Web Apps" },
+  { label: "Hands-on Projects", value: "5+", highlight: "Web Apps" },
   { label: "Tech Stack", value: "8+", highlight: "Modern Tools" },
   { label: "College Year", value: "2nd Year", highlight: "BCA (Sem III)" },
   { label: "Design to Code", value: "100%", highlight: "Figma to React" }
@@ -93,25 +93,6 @@ export const projects = [
     gradientBorder: "rgba(168, 85, 247, 0.4)"
   },
   {
-    id: "social-media-app",
-    title: "Platform-Independent Social Media App",
-    subtitle: "Cross-Platform Social Network (AI Vibe Coding)",
-    category: "AI & Fullstack",
-    featured: true,
-    badge: "In Active Development",
-    techStack: ["AI Vibe Coding", "React.js", "Tailwind CSS", "Fullstack", "Modern UI"],
-    description: "Currently working on a fully working platform-independent social media application created using AI Vibe Coding methodology. Designed for universal device compatibility with fluid feed animations.",
-    bullets: [
-      "Architected responsive feed UI with user profiles, post creation, and like/comment interactions.",
-      "Leveraged AI Vibe Coding workflow to rapidly prototype, iterate, and integrate complex fullstack features.",
-      "Optimized for universal browser and mobile screen responsiveness with glassmorphic cards.",
-      "Continuous feature updates in active development."
-    ],
-    pathNote: "Active development project. Project repository or local directory path available upon request.",
-    accentColor: "from-blue-500 to-cyan-500",
-    gradientBorder: "rgba(56, 189, 248, 0.4)"
-  },
-  {
     id: "fullstack-notes-app",
     title: "Fullstack Notes Application",
     subtitle: "Complete CRUD Application with Database Connectivity",
@@ -151,20 +132,20 @@ export const projects = [
   },
   {
     id: "otp-system",
-    title: "OTP Generation & Verification System",
+    title: "OTP Generation",
     subtitle: "Interactive Security Tool Built for Fun & Practice",
     category: "Frontend & Clones",
     featured: false,
     badge: "Fun & Security Tool",
     techStack: ["JavaScript", "React", "Tailwind CSS", "Micro-interactions"],
-    description: "An interactive OTP generator and verification simulator featuring timed countdowns, auto-focus PIN inputs, resend mechanisms, and visual success/failure feedback states.",
+    description: "An interactive OTP generator built for fun and practice featuring secure random code generation, timed countdowns, and resend mechanisms.",
     bullets: [
-      "Built auto-advancing 6-digit input boxes with keyboard navigation and paste support.",
+      "Simulated secure random 6-digit OTP code generation with instant regeneration.",
       "Configured 60-second expiration countdown timer with dynamic resend throttling.",
-      "Simulated secure random code generation and instant validation verification.",
-      "Crafted playful micro-animations for success validation states."
+      "Added clean UI display for generated codes with smooth state transitions.",
+      "Crafted playful micro-animations for OTP generation feedback states."
     ],
-    pathNote: "Interactive OTP tool code is available upon request.",
+    pathNote: "Interactive OTP generation tool code is available upon request.",
     accentColor: "from-indigo-500 to-purple-600",
     gradientBorder: "rgba(99, 102, 241, 0.4)"
   },

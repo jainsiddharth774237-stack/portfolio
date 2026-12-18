@@ -310,6 +310,7 @@ body {
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-page);
@@ -320,6 +321,14 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.7);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  height: 5px;
 }
 
 /* Animation Safety & High-Performance Rendering */

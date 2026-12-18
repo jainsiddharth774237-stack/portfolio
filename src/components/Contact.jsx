@@ -11,20 +11,26 @@ import {
   Sparkles, 
   Clock, 
   CheckCircle2, 
-  ArrowUpRight 
+  ArrowUpRight,
+  AlertCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '328fbf18-d1f8-4b08-89ed-06d1f1b6d6b5';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    botcheck: false
   });
   const [copiedField, setCopiedField] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleCopy = (text, fieldName) => {
     navigator.clipboard.writeText(text);
@@ -32,33 +38,63 @@ export default function Contact() {
     setTimeout(() => setCopiedField(null), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.botcheck) return;
+
     setIsSubmitting(true);
+    setErrorMessage('');
 
-    // Trigger celebration confetti
     try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#a855f7', '#6366f1', '#38bdf8', '#c084fc']
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || `Portfolio Inquiry from ${formData.name}`,
+          message: formData.message,
+          from_name: 'Siddharth Portfolio Contact'
+        })
       });
-    } catch (err) {
-      // safe fallback
-    }
 
-    setTimeout(() => {
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        try {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#a855f7', '#6366f1', '#38bdf8', '#c084fc']
+          });
+        } catch (err) {
+          // safe fallback if confetti fails
+        }
+        setSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          message: '',
+          botcheck: false
+        });
+      } else {
+        setErrorMessage(
+          result.message || 'Could not send message. Please try again or email directly.'
+        );
+      }
+    } catch (err) {
+      setErrorMessage(
+        'Network error while sending your message. Please try again or use WhatsApp / email directly.'
+      );
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-      // Auto-open mailto with user's inputted details
-      const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-        formData.subject || 'Portfolio Inquiry from ' + formData.name
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
-      window.open(mailtoUrl, '_blank');
-    }, 700);
+    }
   };
 
   return (
@@ -215,15 +251,15 @@ export default function Contact() {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="font-heading text-lg font-bold text-primary">
-                  Message Prepared!
+                  Message Sent!
                 </h4>
                 <p className="text-xs text-secondary max-w-md mx-auto leading-relaxed">
-                  Thank you! An email draft has been generated for <strong>{personalInfo.email}</strong>. Siddharth will get back to you shortly.
+                  Thank you! Your message has been sent directly to Siddharth's inbox (<strong>{personalInfo.email}</strong>). He will get back to you shortly.
                 </p>
                 <button
                   onClick={() => {
                     setSubmitted(false);
-                    setFormData({ name: '', email: '', subject: '', message: '' });
+                    setErrorMessage('');
                   }}
                   className="mt-2 px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
                 >
@@ -232,6 +268,15 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={formData.botcheck}
+                  onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div>
@@ -292,6 +337,13 @@ export default function Contact() {
                     className="input-field w-full px-4 py-2.5 rounded-xl text-xs transition-all resize-none"
                   />
                 </div>
+
+                {errorMessage && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
 
                 {/* Submit CTA */}
                 <button

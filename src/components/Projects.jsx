@@ -10,7 +10,6 @@ import {
   Layers, 
   CheckCircle2, 
   Bot, 
-  Share2, 
   FileText, 
   Gift, 
   KeyRound, 
@@ -24,7 +23,6 @@ gsap.registerPlugin(ScrollTrigger);
 const getProjectIcon = (id) => {
   switch (id) {
     case 'ai-chatbot': return <Bot className="w-5 h-5 text-purple-400" />;
-    case 'social-media-app': return <Share2 className="w-5 h-5 text-sky-400" />;
     case 'fullstack-notes-app': return <FileText className="w-5 h-5 text-emerald-400" />;
     case 'happybox-clone': return <Gift className="w-5 h-5 text-amber-400" />;
     case 'otp-system': return <KeyRound className="w-5 h-5 text-indigo-400" />;
@@ -37,7 +35,13 @@ export default function Projects() {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
 
-  const filters = ['All Projects (6)', 'AI & Fullstack (3)', 'Frontend & Clones (3)'];
+  const aiFullstackCount = projects.filter((p) => p.category === 'AI & Fullstack').length;
+  const frontendCount = projects.filter((p) => p.category === 'Frontend & Clones').length;
+  const filters = [
+    `All Projects (${projects.length})`,
+    `AI & Fullstack (${aiFullstackCount})`,
+    `Frontend & Clones (${frontendCount})`
+  ];
 
   const filteredProjects = projects.filter((project) => {
     if (selectedFilter.startsWith('All')) return true;
@@ -93,7 +97,7 @@ export default function Projects() {
                 key={filter}
                 onClick={() => setSelectedFilter(filter)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 ${
-                  selectedFilter === filter
+                  selectedFilter === filter || (selectedFilter === 'All' && filter.startsWith('All'))
                     ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-glow-purple scale-105'
                     : 'glass-subcard text-secondary hover:text-primary hover:border-purple-500/40'
                 }`}
