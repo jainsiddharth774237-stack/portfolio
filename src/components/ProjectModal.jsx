@@ -61,7 +61,7 @@ export default function ProjectModal({ project, onClose }) {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl rounded-3xl glass-panel p-6 sm:p-8 shadow-2xl z-10 my-8 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl rounded-3xl glass-panel p-5 sm:p-6 shadow-2xl z-10 my-4 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Ambient Top Glow */}
         <div className="absolute top-0 right-0 w-72 h-72 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
@@ -95,7 +95,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Body */}
-        <div className="mt-5 space-y-6 max-h-[65vh] overflow-y-auto pr-1">
+        <div className="mt-4 space-y-4 max-h-[65vh] overflow-y-auto pr-1">
           
           {/* Overview */}
           <div>
@@ -226,7 +226,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="mt-6 pt-4 border-t border-main flex items-center justify-end gap-3">
+        <div className="mt-4 pt-3 border-t border-main flex items-center justify-end gap-3">
           <button
             onClick={onClose}
             className="px-5 py-2 rounded-xl text-xs font-bold text-secondary hover:text-primary glass-subcard hover:border-purple-500/40 transition-all"

@@ -79,9 +79,9 @@ export default function Hero() {
     <section 
       id="hero" 
       ref={heroRef}
-      className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative lg:min-h-[80vh] flex items-center justify-center pt-20 sm:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         
         {/* Left Column: Heading & CTAs */}
         <div className="lg:col-span-7 min-w-0 w-full flex flex-col items-start text-left">
@@ -89,7 +89,7 @@ export default function Hero() {
           {/* Status Badge */}
           <div 
             ref={badgeRef}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill backdrop-blur-md mb-6 shadow-glow-purple"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill backdrop-blur-md mb-4 shadow-glow-purple"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -101,7 +101,7 @@ export default function Hero() {
           </div>
 
           {/* Main Title */}
-          <div ref={titleRef} className="space-y-3">
+          <div ref={titleRef} className="space-y-2">
             <div className="flex items-center gap-2 text-sm sm:text-base font-semibold tracking-wider uppercase text-purple-400">
               <Sparkles className="w-4 h-4 text-purple-400" />
               <span>Hello, World! I am</span>
@@ -123,13 +123,13 @@ export default function Hero() {
           {/* Summary / Tagline */}
           <p 
             ref={descRef}
-            className="mt-6 text-sm sm:text-base text-muted max-w-2xl leading-relaxed"
+            className="mt-4 text-sm sm:text-base text-muted max-w-2xl leading-relaxed"
           >
             Passionate about crafting responsive, animated, and maintainable user interfaces using <strong className="text-primary font-semibold">React.js</strong>, <strong className="text-primary font-semibold">Tailwind CSS</strong>, and <strong className="text-primary font-semibold">GSAP</strong>. Solid foundational understanding of backend server architecture, REST APIs, and database connectivity.
           </p>
 
           {/* Quick Contact Chips */}
-          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs text-muted">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-chip">
               <MapPin className="w-3.5 h-3.5 text-indigo-400" />
               <span className="text-secondary font-medium">{personalInfo.location}</span>
@@ -153,11 +153,11 @@ export default function Hero() {
           {/* CTA Buttons */}
           <div 
             ref={ctaRef}
-            className="mt-8 flex flex-wrap items-center gap-4 w-full sm:w-auto"
+            className="mt-5 flex flex-wrap items-center gap-3 w-full sm:w-auto"
           >
             <a
               href="#projects"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 shadow-glow-mix hover:scale-105 active:scale-95 transition-all duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 shadow-glow-mix hover:scale-105 active:scale-95 transition-all duration-300"
             >
               <span>Explore My Projects</span>
               <ArrowRight className="w-4 h-4" />
@@ -165,7 +165,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-secondary hover:text-primary glass-panel hover:border-purple-500/60 transition-all duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-secondary hover:text-primary glass-panel hover:border-purple-500/60 transition-all duration-300"
             >
               <span>Get In Touch</span>
               <Mail className="w-4 h-4 text-purple-400" />
@@ -173,7 +173,7 @@ export default function Hero() {
           </div>
 
           {/* Stack Pills */}
-          <div className="mt-8 w-full max-w-full overflow-x-auto scrollbar-thin pb-2 text-xs text-muted">
+          <div className="mt-5 w-full max-w-full overflow-x-auto scrollbar-thin pb-1.5 text-xs text-muted">
             <div className="flex flex-nowrap items-center gap-2 w-max">
               {['React.js', 'Tailwind CSS', 'GSAP Motion', 'JavaScript ES6+', 'Figma'].map((tech) => (
                 <span 
@@ -189,7 +189,7 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Interactive Code Terminal Card */}
-        <div ref={cardRef} className="lg:col-span-5 relative">
+        <div ref={cardRef} className="lg:col-span-5 min-w-0 w-full relative">
           
           {/* Subtle Ambient Back Glow */}
           <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 opacity-30 blur-xl group-hover:opacity-50 transition duration-500" />
@@ -197,26 +197,26 @@ export default function Hero() {
           <div className="relative rounded-2xl glass-panel border border-indigo-500/30 shadow-2xl overflow-hidden">
             
             {/* Terminal Window Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-500/20 bg-slate-950/50">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 font-mono text-xs text-muted flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-purple-400" />
+            <div className="terminal-header flex items-center justify-between gap-2 px-4 py-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-3 h-3 rounded-full bg-rose-500 shrink-0" />
+                <div className="w-3 h-3 rounded-full bg-amber-400 shrink-0" />
+                <div className="w-3 h-3 rounded-full bg-emerald-400 shrink-0" />
+                <span className="terminal-filename ml-2 font-mono text-xs flex items-center gap-1.5 whitespace-nowrap truncate">
+                  <Terminal className="w-3.5 h-3.5 tok-icon-purple shrink-0" />
                   siddharth-dev.js
                 </span>
               </div>
 
               <button
                 onClick={copyCode}
-                className="flex items-center gap-1 text-[11px] font-mono text-muted hover:text-primary px-2.5 py-1 rounded-lg glass-subcard transition-all"
+                className="terminal-copy-btn shrink-0 flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-lg transition-all whitespace-nowrap"
                 title="Copy developer object"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3 h-3 text-emerald-400" />
-                    <span className="text-emerald-400">Copied</span>
+                    <Check className="w-3 h-3 tok-status" />
+                    <span className="tok-status">Copied</span>
                   </>
                 ) : (
                   <>
@@ -228,31 +228,31 @@ export default function Hero() {
             </div>
 
             {/* Terminal Code Body */}
-            <div className="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto bg-[#070914]/90">
-              <div className="text-purple-400 font-semibold mb-1">
+            <div className="terminal-body p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto scrollbar-thin">
+              <div className="tok-comment font-semibold mb-1 whitespace-nowrap">
                 // Siddharth Jain Profile Object
               </div>
-              <pre className="text-slate-300">
+              <pre className="tok-punct">
                 <code>
-                  <span className="text-purple-400">const</span> <span className="text-blue-400">developer</span> = &#123;{'\n'}
-                  {'  '}<span className="text-slate-400">name:</span> <span className="text-emerald-300">"{personalInfo.name}"</span>,{'\n'}
-                  {'  '}<span className="text-slate-400">role:</span> <span className="text-emerald-300">"Front-End Developer"</span>,{'\n'}
-                  {'  '}<span className="text-slate-400">location:</span> <span className="text-emerald-300">"Kota, Rajasthan"</span>,{'\n'}
-                  {'  '}<span className="text-slate-400">education:</span> <span className="text-emerald-300">"BCA (2nd Year, RTU)"</span>,{'\n'}
-                  {'  '}<span className="text-slate-400">coreStack:</span> [<span className="text-sky-300">"React.js"</span>, <span className="text-sky-300">"Tailwind"</span>, <span className="text-sky-300">"GSAP"</span>],{'\n'}
-                  {'  '}<span className="text-slate-400">backendFoundations:</span> [<span className="text-purple-300">"Node"</span>, <span className="text-purple-300">"APIs"</span>, <span className="text-purple-300">"MongoDB"</span>],{'\n'}
-                  {'  '}<span className="text-slate-400">passion:</span> <span className="text-amber-300">"Interactive UI & Smooth Motion"</span>{'\n'}
+                  <span className="tok-keyword">const</span> <span className="tok-ident">developer</span> = &#123;{'\n'}
+                  {'  '}<span className="tok-key">name:</span> <span className="tok-string-green">"{personalInfo.name}"</span>,{'\n'}
+                  {'  '}<span className="tok-key">role:</span> <span className="tok-string-green">"Front-End Developer"</span>,{'\n'}
+                  {'  '}<span className="tok-key">location:</span> <span className="tok-string-green">"Kota, Rajasthan"</span>,{'\n'}
+                  {'  '}<span className="tok-key">education:</span> <span className="tok-string-green">"BCA (2nd Year, RTU)"</span>,{'\n'}
+                  {'  '}<span className="tok-key">coreStack:</span> [<span className="tok-string-sky">"React.js"</span>, <span className="tok-string-sky">"Tailwind"</span>, <span className="tok-string-sky">"GSAP"</span>],{'\n'}
+                  {'  '}<span className="tok-key">backendFoundations:</span> [<span className="tok-string-purple">"Node"</span>, <span className="tok-string-purple">"APIs"</span>, <span className="tok-string-purple">"MongoDB"</span>],{'\n'}
+                  {'  '}<span className="tok-key">passion:</span> <span className="tok-string-amber">"Interactive UI & Smooth Motion"</span>{'\n'}
                   &#125;;
                 </code>
               </pre>
 
               {/* Live interactive badge inside terminal */}
-              <div className="mt-4 pt-3 border-t border-indigo-500/15 flex items-center justify-between text-[11px]">
-                <div className="flex items-center gap-1.5 text-emerald-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="mt-4 pt-3 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center gap-1.5 tok-status whitespace-nowrap">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                   <span>Ready for interviews</span>
                 </div>
-                <span className="text-muted">Node v24 • React 18</span>
+                <span className="tok-meta whitespace-nowrap">Node v24 • React 18</span>
               </div>
             </div>
 

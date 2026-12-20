@@ -83,43 +83,47 @@ export default function Skills() {
     <section 
       id="skills" 
       ref={sectionRef}
-      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-3">
-            <Cpu className="w-3.5 h-3.5 text-purple-400" />
-            <span>Technical Capabilities</span>
+        <div className="text-center mb-8">
+          <div className="max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-2.5">
+              <Cpu className="w-3.5 h-3.5 text-purple-400" />
+              <span>Technical Capabilities</span>
+            </div>
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
+              Skills & <span className="text-gradient-purple-blue">Modern Toolset</span>
+            </h2>
+            <p className="mt-2.5 text-muted text-sm sm:text-base">
+              Proficiencies across front-end engineering, interactive UI motion, design systems, and backend foundations.
+            </p>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
-            Skills & <span className="text-gradient-purple-blue">Modern Toolset</span>
-          </h2>
-          <p className="mt-4 text-muted text-sm sm:text-base">
-            Proficiencies across front-end engineering, interactive UI motion, design systems, and backend foundations.
-          </p>
 
           {/* Category Tabs */}
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveTab(category)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 ${
-                  activeTab === category
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-glow-purple scale-105'
-                    : 'glass-subcard text-secondary hover:text-primary hover:border-purple-500/40'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          <div className="mt-5 -mx-4 sm:mx-0 overflow-x-auto no-scrollbar py-2">
+            <div className="flex items-center flex-nowrap gap-2 w-fit mx-auto px-4 sm:px-1">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setActiveTab(category)}
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 ${
+                    activeTab === category
+                      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-glow-purple scale-105'
+                      : 'glass-subcard text-secondary hover:text-primary hover:border-purple-500/40'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Categories Grid */}
-        <div className="space-y-10">
+        <div className="space-y-7">
           {filteredCategories.map((cat, idx) => (
             <div key={idx} className="space-y-4">
               <div className="flex items-center justify-between border-b border-main pb-2">
@@ -171,7 +175,7 @@ export default function Skills() {
         </div>
 
         {/* GSAP & Modern Animation Spotlight Card */}
-        <div className="mt-14 spotlight-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+        <div className="mt-8 spotlight-card p-5 sm:p-6 rounded-3xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
           
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">

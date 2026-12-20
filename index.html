@@ -14,8 +14,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 
     <title>Siddharth Jain | Front-End Developer Portfolio</title>
+
+    <!-- Apply saved theme immediately before first paint to prevent color flash on reload -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sj-portfolio-theme');
+          var root = document.documentElement;
+          root.classList.remove('theme-deep', 'theme-light', 'theme-dark', 'dark');
+          if (saved === 'light') {
+            root.classList.add('theme-light');
+          } else if (saved === 'dark') {
+            root.classList.add('theme-dark', 'dark');
+          } else {
+            root.classList.add('theme-deep', 'dark');
+          }
+          // Temporarily disable transitions during initial page load
+          root.classList.add('no-theme-transition');
+        } catch (e) {
+          document.documentElement.classList.add('theme-deep', 'dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="antialiased transition-colors duration-500 overflow-x-hidden">
+  <body class="antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

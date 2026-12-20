@@ -100,41 +100,41 @@ export default function Contact() {
   return (
     <section 
       id="contact" 
-      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-main"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-main"
     >
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-2.5">
             <Mail className="w-3.5 h-3.5 text-purple-400" />
             <span>Connect & Collaborate</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
             Let's Build Something <span className="text-gradient-purple-blue">Exceptional</span>
           </h2>
-          <p className="mt-4 text-muted text-sm sm:text-base">
+          <p className="mt-2.5 text-muted text-sm sm:text-base">
             Open for Junior Front-End Developer roles, web development internships, and collaborative opportunities.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* Left Column: Direct Info & Action Cards */}
-          <div className="lg:col-span-5 space-y-4 flex flex-col">
+          <div className="lg:col-span-5 space-y-3.5 flex flex-col">
             
-            <div className="glass-panel p-6 sm:p-7 rounded-3xl border-main relative overflow-hidden">
+            <div className="glass-panel p-5 sm:p-6 rounded-3xl border-main relative overflow-hidden">
               <div className="absolute top-0 right-0 w-52 h-52 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
               
-              <h3 className="font-heading text-lg font-bold text-primary mb-2">
+              <h3 className="font-heading text-lg font-bold text-primary mb-1.5">
                 Contact Information
               </h3>
-              <p className="text-xs text-muted leading-relaxed mb-6">
+              <p className="text-xs text-muted leading-relaxed mb-4">
                 Feel free to reach out directly via call, WhatsApp, or email. I usually respond within a few hours.
               </p>
 
               {/* Direct Info List */}
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 
                 {/* Email Item */}
                 <div className="p-3.5 rounded-2xl glass-subcard flex items-center justify-between gap-3">
@@ -206,7 +206,7 @@ export default function Contact() {
               </div>
 
               {/* Instant WhatsApp Quick Action */}
-              <div className="mt-6 pt-5 border-t border-main">
+              <div className="mt-4 pt-4 border-t border-main">
                 <a
                   href={`https://wa.me/918209755480?text=${encodeURIComponent(
                     "Hi Siddharth, I saw your portfolio and would like to connect with you!"
@@ -236,17 +236,17 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border-main relative overflow-hidden">
+          <div className="lg:col-span-7 glass-panel p-5 sm:p-6 rounded-3xl border-main relative overflow-hidden">
             
             <h3 className="font-heading text-xl font-bold text-primary mb-1">
               Send a Message
             </h3>
-            <p className="text-xs text-muted mb-6">
+            <p className="text-xs text-muted mb-4">
               Fill in your message and it will directly route to Siddharth's inbox.
             </p>
 
             {submitted ? (
-              <div className="p-8 rounded-2xl glass-subcard border-main text-center space-y-4 animate-in fade-in zoom-in duration-300">
+              <div className="p-6 rounded-2xl glass-subcard border-main text-center space-y-3 animate-in fade-in zoom-in duration-300">
                 <div className="w-12 h-12 rounded-full bg-purple-600/30 border border-purple-400 flex items-center justify-center mx-auto text-purple-300">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
@@ -267,7 +267,7 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3">
                 <input
                   type="checkbox"
                   name="botcheck"

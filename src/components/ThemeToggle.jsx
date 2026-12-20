@@ -96,13 +96,13 @@ export default function ThemeToggle() {
                   <Sparkles className="w-4 h-4 text-purple-400" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <div className={`text-xs font-bold flex items-center gap-1.5 ${theme === THEMES.DEEP ? 'text-white' : 'text-primary'}`}>
                     Deep Blue & Purple
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                    <span className={`text-[9px] px-1.5 py-0.2 rounded-full border ${theme === THEMES.DEEP ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' : 'badge-pill'}`}>
                       Default
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-300">Midnight Indigo & Purple Neon</div>
+                  <div className={`text-[10px] ${theme === THEMES.DEEP ? 'text-slate-300' : 'text-muted'}`}>Midnight Indigo & Purple Neon</div>
                 </div>
               </div>
             </button>
@@ -124,8 +124,8 @@ export default function ThemeToggle() {
                   <Sun className="w-4 h-4 text-amber-600" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Crisp Light Mode</div>
-                  <div className="text-[10px] text-slate-500">Clean, crisp & high contrast</div>
+                  <div className={`text-xs font-bold ${theme === THEMES.LIGHT ? 'text-slate-900' : 'text-primary'}`}>Crisp Light Mode</div>
+                  <div className={`text-[10px] ${theme === THEMES.LIGHT ? 'text-slate-600' : 'text-muted'}`}>Clean, crisp & high contrast</div>
                 </div>
               </div>
             </button>
@@ -147,8 +147,8 @@ export default function ThemeToggle() {
                   <Moon className="w-4 h-4 text-sky-400" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">Obsidian Dark</div>
-                  <div className="text-[10px] text-slate-400">Minimal dark slate mode</div>
+                  <div className={`text-xs font-bold ${theme === THEMES.DARK ? 'text-white' : 'text-primary'}`}>Obsidian Dark</div>
+                  <div className={`text-[10px] ${theme === THEMES.DARK ? 'text-slate-400' : 'text-muted'}`}>Minimal dark slate mode</div>
                 </div>
               </div>
             </button>

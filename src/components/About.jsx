@@ -71,32 +71,32 @@ export default function About() {
     <section 
       id="about" 
       ref={sectionRef}
-      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-main"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-main"
     >
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 about-animate">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 about-animate">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-2.5">
             <User className="w-3.5 h-3.5" />
             <span>About Siddharth</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
             Bridging Creative Design & <span className="text-gradient-purple-blue">Front-End Engineering</span>
           </h2>
-          <p className="mt-4 text-muted text-sm sm:text-base leading-relaxed">
+          <p className="mt-2.5 text-muted text-sm sm:text-base leading-relaxed">
             Eager to bring interactive ideas to life with modern web frameworks and continuous learning.
           </p>
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* Left Column: Narrative & Background */}
-          <div className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden about-animate flex flex-col gap-6">
+          <div className="lg:col-span-7 glass-panel p-5 sm:p-6 rounded-3xl relative overflow-hidden about-animate flex flex-col gap-4">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
             
-            <div className="space-y-4 text-secondary text-sm sm:text-base leading-relaxed relative z-10">
+            <div className="space-y-3 text-secondary text-sm sm:text-base leading-relaxed relative z-10">
               <div className="flex items-center gap-2.5 text-purple-400 font-bold text-xs uppercase tracking-wider">
                 <BookOpen className="w-4 h-4" />
                 <span>Professional Background</span>
@@ -150,10 +150,10 @@ export default function About() {
           </div>
 
           {/* Right Column: Key Strengths & Stats Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-4">
             
             {/* Stats Row */}
-            <div className="grid grid-cols-2 gap-4 about-animate">
+            <div className="grid grid-cols-2 gap-3 about-animate">
               {stats.map((item, idx) => (
                 <div 
                   key={idx}

@@ -52,12 +52,12 @@ export default function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 lg:px-8 pt-3 sm:pt-4 transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 lg:px-8 pt-2 sm:pt-3 transition-all duration-300">
       <div 
         className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
           scrolled 
-            ? 'glass-nav shadow-lg py-2.5 px-3.5 md:px-4 lg:px-5' 
-            : 'bg-transparent py-3 px-3 md:px-4 border border-transparent'
+            ? 'glass-nav shadow-lg py-2 px-3.5 md:px-4 lg:px-5' 
+            : 'bg-transparent py-2 px-3 md:px-4 border border-transparent'
         }`}
       >
         <div className="flex items-center justify-between gap-2 md:gap-3">

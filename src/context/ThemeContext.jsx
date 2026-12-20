@@ -12,9 +12,13 @@ export const THEMES = {
 export const ThemeProvider = ({ children }) => {
   // Initial theme is explicitly 'deep' (Deep Blue and Purple combination)
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('sj-portfolio-theme');
-    if (saved && Object.values(THEMES).includes(saved)) {
-      return saved;
+    try {
+      const saved = localStorage.getItem('sj-portfolio-theme');
+      if (saved && Object.values(THEMES).includes(saved)) {
+        return saved;
+      }
+    } catch (e) {
+      // Safe fallback if localStorage is unavailable
     }
     return THEMES.DEEP;
   });
@@ -32,16 +36,23 @@ export const ThemeProvider = ({ children }) => {
       root.classList.add('theme-deep', 'dark');
     }
 
-    localStorage.setItem('sj-portfolio-theme', theme);
+    try {
+      localStorage.setItem('sj-portfolio-theme', theme);
+    } catch (e) {
+      // Safe fallback
+    }
 
-    // Refresh ScrollTrigger and compositor tiles when switching themes
-    requestAnimationFrame(() => {
+    // Re-enable smooth transitions after initial paint settles
+    const rafId = requestAnimationFrame(() => {
+      root.classList.remove('no-theme-transition');
       try {
         ScrollTrigger.refresh();
       } catch (e) {
         // Safe fallback
       }
     });
+
+    return () => cancelAnimationFrame(rafId);
   }, [theme]);
 
   // Main toggle function: switches between the primary deep-blue-purple theme and light theme

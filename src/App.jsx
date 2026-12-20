@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -39,7 +40,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen text-primary transition-colors duration-400 selection:bg-purple-500/30 selection:text-purple-300">
+      <div className="relative min-h-screen text-primary transition-colors duration-300 selection:bg-purple-500/30 selection:text-purple-300">
         {/* Dynamic Theme-Aware Ambient Background */}
         <BackgroundEffects />
 
@@ -58,6 +59,9 @@ export default function App() {
 
         {/* Footer */}
         <Footer />
+
+        {/* Fixed Floating Back-to-Top Button */}
+        <BackToTop />
       </div>
     </ThemeProvider>
   );

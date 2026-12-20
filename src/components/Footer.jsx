@@ -1,15 +1,10 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { ArrowUp, Heart, Sparkles, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="relative py-12 px-4 sm:px-6 lg:px-8 border-t border-main overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="relative py-7 px-4 sm:px-6 lg:px-8 border-t border-main overflow-hidden">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         
         {/* Brand / Copyright */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
@@ -38,16 +33,6 @@ export default function Footer() {
           <a href="#education" className="hover:text-purple-400 transition-colors">Education</a>
           <a href="#contact" className="hover:text-purple-400 transition-colors">Contact</a>
         </div>
-
-        {/* Back to top button */}
-        <button
-          onClick={scrollToTop}
-          aria-label="Scroll to top"
-          className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-subcard text-xs font-semibold text-secondary hover:text-primary hover:border-purple-500/60 transition-all"
-        >
-          <span>Back to Top</span>
-          <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-1 transition-transform" />
-        </button>
 
       </div>
     </footer>

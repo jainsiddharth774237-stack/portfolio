@@ -86,6 +86,17 @@
   }
 }
 
+html {
+  background-color: var(--bg-page);
+}
+
+html.no-theme-transition,
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+}
+
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
@@ -123,6 +134,10 @@ body {
   border-color: var(--border-main) !important;
 }
 
+.divide-main > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-main) !important;
+}
+
 /* High Contrast Adjustments for Light Theme to Avoid Dullness */
 .theme-light .text-purple-300,
 .theme-light .text-purple-400 {
@@ -145,12 +160,135 @@ body {
   color: #d97706 !important;
 }
 
+.theme-light .text-yellow-400 {
+  color: #b45309 !important;
+}
+
+.theme-light .text-cyan-400 {
+  color: #0891b2 !important;
+}
+
+.theme-light .text-teal-400 {
+  color: #0d9488 !important;
+}
+
+.theme-light .text-pink-400 {
+  color: #db2777 !important;
+}
+
+.theme-light .text-rose-400 {
+  color: #e11d48 !important;
+}
+
+.theme-light .text-violet-400 {
+  color: #7c3aed !important;
+}
+
+.theme-light .hover\:text-purple-300:hover {
+  color: #6d28d9 !important;
+}
+
+.theme-light ::selection {
+  background-color: rgba(124, 58, 237, 0.18);
+  color: #4c1d95;
+}
+
 .theme-light .text-slate-300 {
   color: #334155 !important;
 }
 
 .theme-light .text-slate-400 {
   color: #64748b !important;
+}
+
+/* Always-dark IDE Terminal Card (protected from light-theme text overrides) */
+.terminal-header {
+  background-color: #111827;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.theme-deep .terminal-header {
+  background-color: #0d1229;
+}
+
+.theme-dark .terminal-header {
+  background-color: #0d111a;
+}
+
+.terminal-filename {
+  color: #cbd5e1 !important;
+}
+
+.terminal-copy-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0 !important;
+}
+
+.terminal-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #ffffff !important;
+}
+
+.terminal-body {
+  background-color: var(--terminal-bg);
+}
+
+.terminal-body .tok-comment {
+  color: #c084fc !important;
+}
+
+.terminal-body .tok-keyword {
+  color: #c084fc !important;
+}
+
+.terminal-body .tok-ident {
+  color: #60a5fa !important;
+}
+
+.terminal-body .tok-punct {
+  color: #cbd5e1 !important;
+}
+
+.terminal-body .tok-key {
+  color: #94a3b8 !important;
+}
+
+.terminal-body .tok-string-green {
+  color: #6ee7b7 !important;
+}
+
+.terminal-body .tok-string-sky {
+  color: #7dd3fc !important;
+}
+
+.terminal-body .tok-string-purple {
+  color: #d8b4fe !important;
+}
+
+.terminal-body .tok-string-amber {
+  color: #fcd34d !important;
+}
+
+.terminal-body .tok-status {
+  color: #34d399 !important;
+}
+
+.terminal-body .tok-meta {
+  color: #94a3b8 !important;
+}
+
+.terminal-header .tok-icon-purple {
+  color: #c084fc !important;
+}
+
+.terminal-copy-btn .tok-status {
+  color: #34d399 !important;
+}
+
+.theme-light .group:hover .group-hover\:text-purple-300 {
+  color: #7c3aed !important;
 }
 
 /* Adaptive Glass Panel */
@@ -329,6 +467,14 @@ body {
 }
 .scrollbar-thin::-webkit-scrollbar {
   height: 5px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Animation Safety & High-Performance Rendering */

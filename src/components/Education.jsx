@@ -45,30 +45,30 @@ export default function Education() {
     <section 
       id="education" 
       ref={sectionRef}
-      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-main"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-main"
     >
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs font-semibold mb-2.5">
             <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
             <span>Academic & Professional Journey</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
             Education & <span className="text-gradient-purple-blue">Professional Training</span>
           </h2>
-          <p className="mt-4 text-muted text-sm sm:text-base">
+          <p className="mt-2.5 text-muted text-sm sm:text-base">
             Formal computer science education and practical hands-on web development specialization.
           </p>
         </div>
 
         {/* Two-Column Grid: Formal Education & Professional Training */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
           
           {/* Column 1: Formal Education Timeline */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3 pb-3 border-b border-main">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 pb-2.5 border-b border-main">
               <div className="p-2.5 rounded-xl icon-box text-purple-400">
                 <GraduationCap className="w-5 h-5" />
               </div>
@@ -80,11 +80,11 @@ export default function Education() {
               </div>
             </div>
 
-            <div className="relative pl-6 border-l-2 border-indigo-500/30 space-y-8 ml-3">
+            <div className="relative space-y-5 md:pl-6 md:border-l-2 md:border-indigo-500/30 md:ml-3">
               {educationHistory.map((edu, idx) => (
                 <div key={idx} className="edu-timeline-item relative group">
                   {/* Timeline dot */}
-                  <div className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-page border-2 border-purple-500 group-hover:scale-125 transition-transform shadow-glow-purple" />
+                  <div className="hidden md:block absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-page border-2 border-purple-500 group-hover:scale-125 transition-transform shadow-glow-purple" />
                   
                   <div className="glass-panel p-5 rounded-2xl border-main hover:border-purple-500/50 transition-all">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -126,8 +126,8 @@ export default function Education() {
           </div>
 
           {/* Column 2: Professional Training & Specialization */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3 pb-3 border-b border-main">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 pb-2.5 border-b border-main">
               <div className="p-2.5 rounded-xl icon-box text-purple-400">
                 <Award className="w-5 h-5" />
               </div>
@@ -139,11 +139,11 @@ export default function Education() {
               </div>
             </div>
 
-            <div className="relative pl-6 border-l-2 border-purple-500/30 space-y-8 ml-3">
+            <div className="relative space-y-5 md:pl-6 md:border-l-2 md:border-purple-500/30 md:ml-3">
               {trainingHistory.map((train, idx) => (
                 <div key={idx} className="edu-timeline-item relative group">
                   {/* Timeline dot */}
-                  <div className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-page border-2 border-sky-400 group-hover:scale-125 transition-transform shadow-glow-blue" />
+                  <div className="hidden md:block absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-page border-2 border-sky-400 group-hover:scale-125 transition-transform shadow-glow-blue" />
                   
                   <div className="glass-panel p-5 rounded-2xl border-main hover:border-sky-400/50 transition-all">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
